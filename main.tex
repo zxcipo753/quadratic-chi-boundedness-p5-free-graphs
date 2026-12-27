@@ -677,8 +677,11 @@ misses a child. It checks the budget identity on a finite range and
 arithmetic estimates used in Lemma~\ref{lem:ramsey}. The proofs above
 are independent of these computations.
 
+\section*{Formalization}
+A companion Lean~4 archive (\texttt{PFive-Lean4-verified.tar.gz}) accompanies this preprint and provides an end-to-end machine-checked formalization of all eleven numbered statements in the paper (Theorem~1.1, Corollary~1.2 for all finite $P_5$-free graphs including $C_5$, Lemmas~2.1--5.1, Proposition~A.1 ruling out every exponent $d < 2$, and Lemmas~A.2--A.3), without custom axioms beyond Lean's standard logical foundations. Exact statement-to-declaration correspondences and verification instructions are recorded in \texttt{README.md} and \texttt{SCOPE.md} inside the archive.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \small

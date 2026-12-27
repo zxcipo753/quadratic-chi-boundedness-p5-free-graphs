@@ -36,3 +36,7 @@ The verifier uses Python 3.8 or later and its standard library. Assertions must 
 - The program checks the budget identity on all 812,240 admissible tuples with $1 \le s \le 64$. It checks the rational constants of Appendix A and selected parameter values at $k=12,13,24,100,1000$.
 
 These finite checks illustrate the construction and test its implementation. The general induction and the probabilistic existence argument are proved in the paper.
+
+## Lean 4 formalization
+
+The archive `PFive-Lean4-verified.tar.gz` provides an end-to-end Lean 4 formalization of all eleven numbered statements in the paper (Theorem 1.1, Corollary 1.2, Lemmas 2.1–5.1, Proposition A.1, and Lemmas A.2–A.3) with zero custom axioms. Extract the archive and consult `LEAN_BUNDLE/README.md` and `LEAN_BUNDLE/SCOPE.md` for exact statement mappings and replay instructions.
