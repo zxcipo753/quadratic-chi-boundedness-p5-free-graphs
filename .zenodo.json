@@ -1,9 +1,9 @@
 {
-  "title": "Sharp Quadratic Integral List-Coloring and \u03c7(G) \u2264 \u03c9(G)\u00b2 for All Finite P\u2085-Free Graphs",
+  "title": "Coloring P₅-free graphs with at most ω² colors",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "language": "eng",
   "creators": [
     {
@@ -15,11 +15,11 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>Every finite graph G with no induced five-vertex path satisfies \u03c7(G) \u2264 \u03c9(G)\u00b2. For nonnegative integer vertex weights, choose any maximum-weight clique and give its vertices disjoint label sets of their respective weights. Each vertex v can be assigned the square of its weight in distinct ordered pairs of labels belonging to clique vertices nonadjacent to v. Adjacent vertices receive disjoint sets of pairs.</p><p>The proof synchronizes modular decompositions across rows of the label square, allocates tokens by matching and colors each common quotient once. An integer identity guarantees enough incoming colors at every step. Complements of triangle-free graphs rule out every exponent below two for ordinary coloring.</p><p>Version 1.0.1 attaches an end-to-end Lean 4 formalization archive (PFive-Lean4-verified.tar.gz) verifying all eleven numbered results of the manuscript (Theorem 1.1, Corollary 1.2 for all finite P5-free graphs including C5, Lemmas 2.1-5.1, Proposition A.1 for all exponents d < 2, and Lemmas A.2-A.3) without custom axioms.</p>",
+  "description": "<p>Every finite graph G without an induced five-vertex path satisfies χ(G) ≤ ω(G)². No smaller exponent suffices. Fix any maximum-weight clique for nonnegative integer weights b and give its vertices disjoint label sets of their respective weights. Each vertex v can receive bᵥ² distinct ordered pairs from the square of the labels of its nonneighbors in the clique. Adjacent vertices receive disjoint sets.</p><p>The proof pools colors across rows of the same label square and colors a common quotient once. The list guarantee concerns these prescribed squares. A further sufficient condition permits other label sets with the same clique inequalities and intersection structure. For arbitrary nonnegative integer demands d the argument gives χ_d(G) ≤ (40/21) W(d)², where W(d) is the largest sum of square roots of demands on a clique.</p>",
   "keywords": [
     "P5-free graphs",
     "chromatic number",
-    "list multicoloring",
+    "prescribed-list multicoloring",
     "modular decomposition",
     "Ramsey theory"
   ],

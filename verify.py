@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite checks for integral square-demand list multicoloring (Python 3.8+).
+"""Finite checks for multicoloring from a maximum-weight clique (Python 3.8+).
 
 Graphs are tuples of open-neighborhood bit masks. Subsets of vertices are
 also bit masks. A color is an ordered pair of integer labels. Each top-level
@@ -586,6 +586,58 @@ def two_predecessors():
     print("eleven vertices: two deliveries of ten, sixteen retained")
 
 
+def prescribed_lists():
+    """Test the seven-color obstruction and the lists from a maximizing edge."""
+    family = [set(t) for t in combinations(range(7), 4)]
+    hits = [set(bits(m)) for m in range(128)
+            if all(set(bits(m)) & s for s in family)]
+    assert len(family) == 35 and min(map(len, hits)) == 4
+    assert not any(a.isdisjoint(b) for a in hits for b in hits)
+    # A smaller complete bipartite graph has the same two clique-derived lists.
+    g = graph(6, product(range(3), range(3, 6)))
+    assert construction(g, (1,)*6, mask((0, 3))) == [{(0, 0)}]*3 + [{(1, 1)}]*3
+    print("arbitrary lists and clique-derived lists distinguished")
+
+
+def rounding():
+    """Section 7. Use integer arithmetic for the floors and exact layer costs."""
+    from fractions import Fraction as F
+    from math import isqrt
+
+    def coverage(t):
+        return isqrt(t)**2 + isqrt(4*t//7)**2 + isqrt(t//3)**2
+
+    t = 1
+    jumps = [t]
+    while t < 30:
+        assert coverage(t) >= t
+        t = coverage(t) + 1
+        jumps.append(t)
+    assert jumps == [1, 2, 3, 4, 7, 10, 15, 18, 30]
+    assert all(coverage(t) >= t for t in range(100001))
+
+    # A cost at most two is available. For these test demands each useful
+    # coefficient can be rounded down to a breakpoint i^2/t without loss.
+    tests = (1, 2, 3, 6, 7)
+    rates = {F(i*i, t) for t in tests for i in range(1, isqrt(2*t)+1)}
+    choices = [(c, tuple(isqrt(t*c.numerator//c.denominator)**2 for t in tests))
+               for c in rates]
+
+    @lru_cache(None)
+    def price(remaining):
+        if not any(remaining):
+            return F(0)
+        options = []
+        for c, supply in choices:
+            nxt = tuple(max(0, x-y) for x, y in zip(remaining, supply))
+            if nxt != remaining:
+                options.append(c + price(nxt))
+        return min(options)
+
+    assert price(tests) == F(40, 21)
+    print("integer rounding and the optimal charge for the fixed rule passed")
+
+
 if __name__ == "__main__":
     arithmetic()
     small()
@@ -594,4 +646,6 @@ if __name__ == "__main__":
     join_examples()
     two_predecessors()
     sharpness()
+    prescribed_lists()
+    rounding()
     print("PASS")
