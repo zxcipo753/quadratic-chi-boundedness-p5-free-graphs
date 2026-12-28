@@ -1,0 +1,248 @@
+version: v0.4
+
+project:
+  name: "Coloring P₅-free graphs with at most ω² colors"
+  description: >-
+    For every finite simple graph G with no induced five-vertex path, χ(G) ≤ ω(G)².
+    For nonnegative integer weights b, fix any clique of maximum weight ω_b(G)
+    and give its vertices pairwise disjoint sets of labels of their respective
+    weights. Let Sᵥ collect the labels of clique vertices nonadjacent to v,
+    including v itself when it belongs to the clique. Each v can receive bᵥ²
+    distinct ordered pairs
+    from Sᵥ × Sᵥ, with disjoint sets on edges. These lists are determined by
+    the labeled clique. The demands bᵥ² can also be met on any single finite
+    palette of at least ω_b(G)² colors, so χ_{b²}(G) ≤ ω_b(G)². Intermediate
+    results concern modules in intersecting rows, decomposition at nonsingleton nodes,
+    synchronized stops, token allocation, quotient clique weights and an
+    integer counting identity. A finite avoidance criterion under explicit
+    independence assumptions and a separate Bernoulli construction
+    of triangle-free graphs with small stable sets accompany the sharpness
+    result. For every real d < 2 and K > 0 some nonempty finite P₅-free graph
+    has χ(G) > Kω(G)ᵈ.
+  authors:
+    - name: "Qian Peng"
+      orcid: "0009-0009-2486-2485"
+    - name: "Peiwei Wu"
+  responsible_maintainers:
+    - name: "Qian Peng"
+      orcid: "0009-0009-2486-2485"
+    - name: "Peiwei Wu"
+  license: MIT
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C75, 05C55, 05D40]
+
+sources:
+  - type: paper
+    title: "Coloring P₅-free graphs with at most ω² colors"
+    authors: ["Qian Peng", "Peiwei Wu"]
+    id: "doi:10.5281/zenodo.25704293"
+    location: "Zenodo, v1.1.0, 28 December 2026, Sections 1–5 and Appendix A"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Reference version for the eleven numbered results. Lemma 2.2 explicitly
+      limits the partition assertion to nonsingleton nodes. The Section 1 list
+      obstruction, Sections 6 and 7 and the Python checks are outside scope.
+  - type: paper
+    title: "Sharp Quadratic Integral List-Coloring and χ(G) ≤ ω(G)² for All Finite P₅-Free Graphs"
+    authors: ["Qian Peng", "Peiwei Wu"]
+    id: "doi:10.5281/zenodo.25694271"
+    location: "Zenodo, v1.0.0, 28 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Earlier presentation. Zenodo v1.0.1 (doi:10.5281/zenodo.25695468)
+      has the same numbered statements as v1.0.0 and includes the companion
+      Lean development. The earlier wording of Lemma 2.2 relies on the leaf
+      convention. The concept DOI is doi:10.5281/zenodo.25694270.
+  - type: paper
+    title: "The sharp Erdős–Hajnal exponent for the five-vertex path"
+    authors: ["Peiwei Wu", "Qian Peng"]
+    id: "doi:10.5281/zenodo.25693308"
+    location: "Zenodo, v1.0.0, 28 December 2026"
+    relationship: background
+    note: >-
+      Cited by the earlier manuscripts for fractional coloring with nonnegative
+      real weights. The integral construction uses whole ordered pairs.
+  - type: paper
+    title: "The sharp Erdős–Hajnal exponent for the five-vertex path"
+    authors: ["Peiwei Wu", "Qian Peng"]
+    id: "doi:10.5281/zenodo.25694498"
+    location: "Zenodo, v1.0.1, 28 December 2026, Theorem 1.1 and Lemmas 3.1 and 4.1"
+    relationship: adapts
+    note: >-
+      The fractional coloring theorem for real weights provides context. The
+      manuscript uses the row formulation of Lemma 3.1 and adapts the Ramsey
+      argument of Lemma 4.1 in Appendix A. The corresponding row and graph
+      existence statements are proved within this development.
+  - type: paper
+    title: "Problems from the world surrounding perfect graphs"
+    authors: ["A. Gyárfás"]
+    id: "doi:10.4064/am-19-3-4-413-441"
+    location: "Applicationes Mathematicae 19(3–4) (1987), 413–441, Problem 2.7, p. 422"
+    relationship: background
+    note: "Asks for the order of growth of the smallest χ-binding function for P₅-free graphs."
+  - type: paper
+    title: "Perfect coloring and linearly χ-bound P₆-free graphs"
+    authors: ["S. A. Choudum", "T. Karthick", "M. A. Shalu"]
+    id: "doi:10.1002/jgt.20212"
+    location: "Journal of Graph Theory 54(4) (2007), 293–306"
+    relationship: background
+    note: >-
+      The manuscript, Nguyen (Section 10) and Chen, Wu and Xu (Conjecture 1.2)
+      attribute the bound χ(G) ≤ c ω(G)² for some absolute c > 0 on P₅-free
+      graphs to these authors. Corollary 1.2 gives c = 1.
+  - type: paper
+    title: "Polynomial Bounds for Chromatic Number. IV: A Near-polynomial Bound for Excluding the Five-vertex Path"
+    authors: ["Alex Scott", "Paul Seymour", "Sophie Spirkl"]
+    id: "doi:10.1007/s00493-023-00015-w"
+    location: "Combinatorica 43(5) (2023), 845–852"
+    relationship: background
+    note: "Earlier near-polynomial upper bound for the same graph class."
+  - type: paper
+    title: "Polynomial χ-boundedness for excluding P₅"
+    authors: ["Tung H. Nguyen"]
+    id: "arXiv:2512.24907"
+    location: "arXiv, v4, 11 August 2026, Theorem 1.3, Lemma 2.7 and Section 10"
+    relationship: background
+    note: >-
+      Proves χ(G) ≤ ω(G)ᵈ for an absolute exponent d without optimizing it.
+      Also discusses mixed adjacency and the obstruction from complements
+      of triangle-free graphs.
+  - type: paper
+    title: "A quadratic binding function for (P₅,C₅)-free graphs"
+    authors: ["Ran Chen", "Di Wu", "Baogang Xu"]
+    id: "arXiv:2612.22449"
+    location: "arXiv, v2, 23 December 2026, Conjecture 1.2 and Theorems 1.1–1.2"
+    relationship: background
+    note: >-
+      Gives χ(G) ≤ ω(G)² and χ_d(G) ≤ W(d)² for arbitrary nonnegative integer
+      demands when both induced P₅ and C₅ are excluded. Here induced C₅ is
+      allowed and the constant-one multicoloring theorem uses square demands.
+  - type: paper
+    title: "List Coloring with a Bounded Palette"
+    authors: ["Marthe Bonamy", "Ross J. Kang"]
+    id: "doi:10.1002/jgt.22013"
+    location: "Journal of Graph Theory 84(1) (2017), 93–103"
+    relationship: background
+    note: "Property B construction used in the informal list obstruction in Section 1."
+  - type: paper
+    title: "Asymptotic lower bounds for Ramsey functions"
+    authors: ["Joel Spencer"]
+    id: "doi:10.1016/0012-365X(77)90044-9"
+    location: "Discrete Mathematics 20 (1977), 69–76"
+    relationship: background
+    note: "Probabilistic method underlying the triangle-free construction."
+  - type: paper
+    title: "The Ramsey number R(3, t) has order of magnitude t²/log t"
+    authors: ["Jeong Han Kim"]
+    id: "doi:10.1002/rsa.3240070302"
+    location: "Random Structures & Algorithms 7(3) (1995), 173–207"
+    relationship: background
+    note: "Stronger Ramsey estimate for context. The Lean proof derives its own sufficient bound."
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25695468"
+    relationship: builds-on
+    note: >-
+      PFive-Lean4-verified.tar.gz is the authors' companion formalization.
+      This project retains PFive.lean and all 21 modules under PFive/ from
+      both v1.0.1 and v1.1.0 (doi:10.5281/zenodo.25704293). It adds the
+      Challenge, a Solution import and the comparison configuration.
+  - id: "doi:10.5281/zenodo.25694498"
+    relationship: other
+    note: >-
+      The companion Lean archive for Wu and Peng concerns the fractional
+      and Erdős–Hajnal results. It is mathematically related through the
+      row property and Ramsey construction. No module from it is imported.
+
+scope:
+  result_origin: source-based
+  numbered_results:
+    "Theorem 1.1": [PFive.integral]
+    "Corollary 1.2": [PFive.quadratic]
+    "Lemma 2.1": [PFive.row_modules, PFive.row_restriction]
+    "Lemma 2.2": [PFive.tree]
+    "Lemma 2.3": [PFive.sync]
+    "Lemma 3.1": [PFive.tokens]
+    "Lemma 4.1": [PFive.quotient_bound]
+    "Lemma 5.1": [PFive.budget, PFive.budget_identity]
+    "Proposition A.1": [PFive.sharp]
+    "Lemma A.2": [PFive.avoidance]
+    "Lemma A.3": [PFive.ramsey]
+  supplementary:
+    PFive.free_iff: "Equivalence with excluding an induced path on five distinct vertices."
+    PFive.weighted: "Any one common finite palette of at least ω_b(G)² colors suffices for demands bᵥ²."
+  qualifications:
+    - >-
+      Theorem 1.1 applies only to clique-derived tables Sᵥ × Sᵥ. It gives no
+      guarantee for arbitrary vertex lists. Weights may be zero and the
+      graph may be empty. The palette-size bound concerns square demands.
+    - >-
+      In Lemmas 2.1 and 2.3 labels are represented by clique owners. Labels
+      of one owner have identical rows. In Lemma 2.2 the partition requires
+      1 < s.card. A singleton is a leaf. For Lemma 4.1 the graph on the
+      parent and its complement must be connected, and each component of
+      each label support there must be a module. Child deficits are computed
+      against the labels common to the parent.
+    - >-
+      The residual includes the empty clique, so truncating negative deficits
+      at zero preserves the maximum. Lemma 5.1 uses x ≤ a from the chain of
+      intermediate bounds in the paper. The exact remainder identity in its
+      proof uses a + (r − x) ≤ s in place of a ≤ s and r − x ≤ s − a.
+    - >-
+      Lemma A.2 takes an Experiment, a finitely additive probability interface
+      for events measurable with respect to groups of variables. Its hypotheses
+      include independence for disjoint groups. Only the event family must be
+      finite. Lemma A.3 separately proves the needed laws for its concrete
+      finite Bernoulli product by coordinate flips and finite sums, without
+      instantiating Experiment or invoking avoidance. Neither ramsey nor
+      sharp assumes a probability model or an external Ramsey bound.
+    - >-
+      Proposition A.1 concerns the exponent, including every negative real
+      exponent. The single vertex forces c ≥ 1 in a bound χ ≤ c ω² valid
+      for all graphs in the class. The optimal asymptotic leading constant
+      and logarithmic refinements of the ordinary bound are outside the claim.
+  exclusions:
+    - "The K₃₅,₃₅ obstruction to arbitrary lists in Section 1 of v1.1.0."
+    - "The eleven-vertex worked example in Section 6 and all companion Python checks."
+    - >-
+      Section 7 of v1.1.0 extends the lists to other finite label sets
+      satisfying the clique inequalities and the row intersection condition.
+      That unnumbered extension is outside the compared statements.
+    - >-
+      The unnumbered Section 7 bounds 2W(d)² and (40/21)W(d)² for arbitrary
+      nonnegative integer demands, the rounding inequality and its fixed-coefficient
+      optimality argument are outside scope. W(d) is the largest sum of
+      square roots of demands on a clique.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Antigravity"
+    - method: agent
+      tool_setup: "Codex"
+  notes: >-
+    Both assistants contributed to proof exploration, Lean 4 formalization,
+    verification scripting and manuscript drafting. Codex also prepared the
+    comparison files and metadata and checked their correspondence to the
+    supplied proofs and manuscript. The human authors set the mathematical
+    framework and proof strategy and take responsibility for the work.
+
+review:
+  status: self-assessed
+  reviewers: ["Codex"]
+  notes: >-
+    The authors report reviewing and revising the manuscript and the Lean
+    formalization scope. Codex checked the 15 selected declarations against
+    v1.1.0 and the proof library. The project reports a 2026-12-28 Colab
+    six-kernel Comparator PASS on commit 575406de6c792b96f9b92610139d47d6b04d2d58.
+    The log shows both exports, acceptance by Lean paranoid, lean4lean, nanoda,
+    con-leche, con-ron and Lean default, and exit code 0. It warns that the
+    sandbox was disabled and the run was untrusted. The project supplied the
+    date and commit separately from the log. No independent human review,
+    Palomar verification or registration is claimed. Novelty and priority
+    are unknown.

@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PFiveChallenge",
+  "solution_module": "PFiveSolution",
+  "theorem_names": [
+    "PFive.integral",
+    "PFive.weighted",
+    "PFive.quadratic",
+    "PFive.free_iff",
+    "PFive.row_modules",
+    "PFive.row_restriction",
+    "PFive.tree",
+    "PFive.sync",
+    "PFive.tokens",
+    "PFive.quotient_bound",
+    "PFive.budget",
+    "PFive.budget_identity",
+    "PFive.sharp",
+    "PFive.avoidance",
+    "PFive.ramsey"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
