@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint for the theorem and this package for the verification program."
 type: software
-title: "Coloring P₅-free graphs with at most ω² colors"
+title: "Coloring P₅-free graphs with at most ω(ω+1)/2 colors"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -10,8 +10,8 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.1.0"
-date-released: 2026-12-28
+version: "1.1.1"
+date-released: "2026-12-28"
 repository-code: "https://github.com/zxcipo753/quadratic-chi-boundedness-p5-free-graphs"
 keywords:
   - P5-free graphs
@@ -21,7 +21,7 @@ keywords:
   - Ramsey theory
 preferred-citation:
   type: unpublished
-  title: "Coloring P₅-free graphs with at most ω² colors"
+  title: "Coloring P₅-free graphs with at most ω(ω+1)/2 colors"
   authors:
     - family-names: Peng
       given-names: Qian

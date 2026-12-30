@@ -1,23 +1,24 @@
-# Coloring P₅-free graphs with at most ω² colors
+# Coloring P₅-free graphs with at most ω(ω+1)/2 colors
 
 Qian Peng and Peiwei Wu · December 28, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Repository](https://github.com/zxcipo753/quadratic-chi-boundedness-p5-free-graphs)
+[Manuscript source](main.tex) · [Verification program](verify.py) · [Repository](https://github.com/zxcipo753/quadratic-chi-boundedness-p5-free-graphs)
 
-[Published baseline](https://doi.org/10.5281/zenodo.25695468) · The files here revise that manuscript. The linked record carries the earlier title and predates Section 7.
+The [published manuscript](https://doi.org/10.5281/zenodo.25704293), *Coloring P₅-free graphs with at most ω² colors*, establishes the square bound. The present text adds the ordered refinement, a sharp example for its prescribed lists and a stronger bound for arbitrary demands.
 
 ## The result
 
-Choose any maximum-weight clique in a finite graph with no induced five-vertex path. Give its vertices disjoint sets of labels, one label per unit of nonnegative integer weight. At each vertex $v$, let $S_v$ collect the labels of clique vertices nonadjacent to $v$, counting a clique vertex as nonadjacent to itself.
+Every graph with no induced five-vertex path has $\chi(G)\le T(\omega(G))$, where $T(k)=k(k+1)/2$. Appendix A shows that no smaller exponent than two suffices. The order of growth of the largest possible chromatic number is still undetermined by a logarithmic factor.
 
-Theorem 1.1 assigns $b_v^2$ distinct ordered pairs from $S_v \times S_v$ to each vertex of weight $b_v$. Adjacent vertices receive disjoint sets. The palette has size at most $\omega_b(G)^2$, where $\omega_b(G)$ is the maximum clique weight. The theorem quantifies over the clique and its labels. It imposes no upper bound on the choice number. The example of $K_{35,35}$ in Section 1 illustrates the distinction.
+Give the vertices nonnegative integer weights $b_v$. Choose any clique of maximum weight $\omega_b(G)$ and give its vertices disjoint sets of labels, one label per unit of weight. Let $S_v$ collect the labels of clique vertices nonadjacent to $v$, including $v$ itself if it belongs to the clique.
 
-Corollary 1.2 gives $\chi(G) \leq \omega(G)^2$ for unit weights. Section 6 illustrates the construction on eleven vertices. Appendix A proves that every exponent below two fails even with an arbitrary multiplicative constant. The possible logarithmic improvement in the ordinary bound remains unresolved here.
+- Theorem 1.1 assigns $b_v^2$ pairs from $S_v^2$ at every vertex, with disjoint sets on adjacent vertices. Corollary 1.2 gives the square bound for ordinary coloring.
+- Theorem 1.3 allows any order on the labels. Each vertex can receive exactly $T(b_v)$ pairs with $i\le j$ and $b_v(b_v-1)/2$ pairs with $i>j$. Keeping the first set gives $\chi_{T(b)}(G)\le T(\omega_b(G))$. The proof compares the incoming rows with an initial segment. Section 6 illustrates how two predecessors may contribute very different numbers of colors.
+- Section 7 constructs graphs on which the specified maximum clique forces $T(k)$ distinct pairs at unit weights, although the ordinary chromatic number is $k+1$ for $k\ge2$. It also gives sufficient conditions on other label sets. The number of available labels then depends on their union. Arbitrary color lists need not work, as the example of $K_{35,35}$ in Section 1 shows.
+- For nonnegative integer demands $d$, Section 7 gives $\chi_d(G)\le (57/50)W(d)^2$, where $W(d)$ is the maximum sum of $\sqrt{d_v}$ over a clique. The constant is exact for the minimum of the five displayed estimates. Even when the rule may depend on $W(d)$, the best asymptotic coefficient for the triangular rounding estimates is $29542/26565$. The corresponding optimum for the square rule is $40/21$. These limitations concern the estimates alone.
 
-Section 7 isolates two sufficient conditions on other sets of labels, a clique inequality and a module condition on intersections of rows. For arbitrary nonnegative integer demands $d$, three square-demand colorings give $\chi_d(G) \le (40/21) W(d)^2$, where $W(d)$ is the largest sum of $\sqrt{d_v}$ over a clique. Optimality of the factor refers only to the stated rounding rule with fixed coefficients.
-
-The earlier [fractional coloring result of Wu and Peng](https://doi.org/10.5281/zenodo.25694498) uses the same row property. All proofs needed here are included in the manuscript.
+The [fractional coloring argument of Wu and Peng](https://doi.org/10.5281/zenodo.25694498) uses the same row property. All proofs needed here are included in the text.
 
 ## Reproduction
 
@@ -25,7 +26,7 @@ Run from the package directory. Check the distributed files before rebuilding, s
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 verify.py
+OMP_NUM_THREADS=1 python3 -B -W error verify.py
 tectonic main.tex
 ```
 
@@ -36,14 +37,17 @@ The verifier uses Python 3.8 or later and its standard library. Assertions must 
 - It generates the $P_5$-free graphs by extending each smaller representative by one vertex and removing isomorphic copies. With unit weights it tests every choice of maximum clique on each representative through order eight, including 17,221 nonempty graph-clique pairs and a separate empty case.
 - For positive orders through five it also checks all weight vectors in $\{1,2\}^n$ and all corresponding maximum cliques. At orders six and seven it tests two additional weight vectors per representative. Further cases exercise zero weights, nested quotient calls, joins and disjoint unions.
 - The construction checks the row modules, predecessor groups, matching constraints, child palettes and incoming counts. A separate final check reads the returned pairs against the input graph and label owners, testing list membership, exact demands, disjointness on edges and the total palette bound.
-- Two three-child joins test a shared label that covers only the two children it meets. The eleven-vertex test inspects both ten-color deliveries and the sixteen retained colors.
+- Two three-child joins test a shared label that covers only the two children it meets. The eleven-vertex test checks deliveries of sizes $(10,10)$, $(10,1)$ and $(0,9)$ in the three regions and tests all interleavings of the label triples. The sharpness construction is tested at clique orders two through five.
 - The program checks the budget identity on all 812,240 admissible tuples with $1 \le s \le 64$. It checks the rational constants of Appendix A and selected parameter values at $k=12,13,24,100,1000$.
-- It tests the seven-color list obstruction, the rounding inequality for integers from zero through 100,000 and the minimum charge for the five test demands in Section 7.
+- It checks 224,308 predecessor budgets for the two triangular regions with up to nine labels, and also checks initial rows. It tests the seven-color list obstruction and the minimum square charge on the five test demands.
+- The five triangular rules are tested on demands from zero through 100,000. The verifier reproduces the 91 demand tests and 140 intervals of Section 7 with integer and rational arithmetic. A separate check evaluates the minimum at all 503 distinct left endpoints in $[4,2500)$, including the initial point. Two searches through 47 triangular and five square coefficient sequences certify the lower bounds for the limiting constants.
 
-These finite checks illustrate the construction and test its implementation. The general induction and the probabilistic existence argument are proved in the paper.
+The graph tests are finite regression checks. The numbered results have mathematical proofs independent of the program. The uniform bound and the limiting constants for the rounding rules use the finite calculations in Section 7.
 
 ## Lean 4 formalization
 
-The proofs in [the companion archive](PFive-Lean4-verified.tar.gz) cover all eleven numbered statements, including the precise lists in Theorem 1.1 and every exponent below two in Proposition A.1. No custom axioms occur in their dependencies. The list example in Section 1, the worked example in Section 6, the two deductions in Section 7 and the Python computations lie outside this scope.
+[The archive](PFive-Lean4-verified.tar.gz) proves eleven of the twelve numbered statements. It includes the prescribed squares of Theorem 1.1, Corollary 1.2, every numbered lemma and Proposition A.1 for all real exponents below two. The proofs depend only on propositional extensionality, choice and quotient soundness.
+
+Theorem 1.3 and hence the headline triangular bound have a paper proof only. The converse inequality after Lemma 4.1, the examples, Section 7 and the Python computations are also outside the formalization.
 
 Extract the archive alongside `main.tex`. In `LEAN_BUNDLE`, check `shasum -a 256 -c SHA256SUMS` and `shasum -a 256 -c manuscript.sha256`. See `SCOPE.md` for the correspondence with the manuscript and `README.md` for replay instructions. The Lean sources, proof export and verification logs are those of the published distribution. The scope notes and source digests identify the present text separately.

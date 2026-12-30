@@ -1,9 +1,9 @@
 {
-  "title": "Coloring P₅-free graphs with at most ω² colors",
+  "title": "Coloring P₅-free graphs with at most ω(ω+1)/2 colors",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "language": "eng",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>Every finite graph G without an induced five-vertex path satisfies χ(G) ≤ ω(G)². No smaller exponent suffices. Fix any maximum-weight clique for nonnegative integer weights b and give its vertices disjoint label sets of their respective weights. Each vertex v can receive bᵥ² distinct ordered pairs from the square of the labels of its nonneighbors in the clique. Adjacent vertices receive disjoint sets.</p><p>The proof pools colors across rows of the same label square and colors a common quotient once. The list guarantee concerns these prescribed squares. A further sufficient condition permits other label sets with the same clique inequalities and intersection structure. For arbitrary nonnegative integer demands d the argument gives χ_d(G) ≤ (40/21) W(d)², where W(d) is the largest sum of square roots of demands on a clique.</p>",
+  "description": "<p>Every finite graph G with no induced five-vertex path satisfies χ(G) ≤ ω(G)(ω(G)+1)/2. No smaller exponent than two suffices. For nonnegative integer weights b, choose any maximum-weight clique and disjoint sets of labels on its vertices, one label per unit of weight. Order the labels arbitrarily. Let S_v contain the labels of clique vertices nonadjacent to v, including v itself when it lies in the clique.</p><p>The ordered refinement assigns b_v(b_v+1)/2 pairs i ≤ j and b_v(b_v−1)/2 pairs i &gt; j from S_v × S_v at each vertex, disjointly across edges. For unit weights there are prescribed lists forcing the triangular bound at every clique number. The proof compares groups of rows with initial segments of the label order. For arbitrary nonnegative integer demands d the multichromatic number is at most (57/50) W(d)², where W(d) is the maximum sum of square roots of demands on a clique. The paper also determines the best asymptotic coefficients obtainable from the two families of rounding estimates.</p>",
   "keywords": [
     "P5-free graphs",
     "chromatic number",

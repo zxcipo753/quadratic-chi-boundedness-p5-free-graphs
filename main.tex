@@ -5,7 +5,7 @@
 \usepackage{microtype}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Coloring P5-free graphs with at most omega squared colors},
+\hypersetup{pdftitle={Coloring P5-free graphs with at most omega(omega+1)/2 colors},
  pdfauthor={Qian Peng and Peiwei Wu}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -19,7 +19,7 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
-\title{\vspace{-2.5em}Coloring $P_5$-free graphs with at most $\omega^2$ colors}
+\title{\vspace{-2.5em}Coloring $P_5$-free graphs with at most $\binom{\omega+1}{2}$ colors}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\and Peiwei Wu}
 \date{December 28, 2026}
 
@@ -27,17 +27,21 @@
 \maketitle
 \begin{abstract}
 Every finite graph $G$ with no induced five-vertex path satisfies
-$\chi(G)\leq\omega(G)^2$. This proves the quadratic bound conjectured
-by Choudum, Karthick and Shalu, and no smaller exponent suffices.
-We prove a weighted form with prescribed lists. Give each vertex a
-nonnegative integer weight $b_v$ and fix any maximum-weight clique.
-Give its vertices disjoint label sets of their respective weights.
-Let $S_v$ collect the labels of clique vertices nonadjacent to $v$,
-including $v$ itself if it lies in the clique. Then $v$ can receive
-$b_v^2$ distinct colors from $S_v\times S_v$,
-with disjoint sets on adjacent vertices. The key step is to pool
-ordered pairs from several rows of the same label square and color
-a single quotient graph for all those rows.
+$\chi(G)\leq\binom{\omega(G)+1}{2}$. This proves the quadratic bound
+conjectured by Choudum, Karthick and Shalu. No smaller exponent suffices.
+For nonnegative integer weights $b_v$, fix any maximum-weight clique,
+give each of its vertices $q$ a set of $b_q$ labels, all these sets
+disjoint, and order the labels arbitrarily. Let $S_v$ consist of the
+labels of clique vertices nonadjacent to $v$, including $v$ itself if
+it belongs to the clique. We assign each $v$ exactly
+$\binom{b_v+1}{2}$ pairs $i\leq j$ from $S_v^2$, disjointly on
+adjacent vertices. A second assignment with $i>j$ brings the total to
+$b_v^2$. At every clique number there is a graph and a choice of
+maximum clique for which the unit-weight lists force
+$\binom{\omega(G)+1}{2}$ distinct colors.
+The proof pools colors across rows of the label square at
+a common modular quotient. We count the contribution of each group
+of rows by comparison with an initial segment of the label order.
 \end{abstract}
 
 \section{Introduction}
@@ -46,9 +50,22 @@ How fast can the chromatic number grow with the clique number if we
 exclude the five-vertex path $P_5$ as an induced subgraph?
 Gy\'arf\'as \cite[Problem~2.7]{Gya} asked for the order of growth.
 Nguyen \cite[Theorem~1.3]{Ng} proved that a polynomial suffices.
-The quadratic conjecture of Choudum, Karthick and Shalu \cite{CKS}
-asks whether $\chi(G)\leq c\,\omega(G)^2$ for some absolute $c$.
-We prove this with $c=1$.
+The quadratic conjecture of Choudum, Karthick and Shalu
+\cite{CKS}, stated in \cite[Conjecture~1.2]{CWX}, asks whether
+$\chi(G)\leq c\,\omega(G)^2$ for an absolute $c$.
+Our ordered multicoloring theorem (Theorem~\ref{thm:ordered}) gives
+\[
+             \chi(G)\leq\binom{\omega(G)+1}{2}.
+\]
+This is the bound one would obtain by repeatedly removing a perfect
+induced subgraph meeting every maximum clique \cite[Lemma~1.1]{CS}.
+Indeed, such a subgraph costs at most $\omega(G)$ colors and its
+removal lowers the clique number. Chudnovsky and Sivaraman
+\cite[Theorem~3.7]{CS} proved perfect divisibility for bull-free
+$P_5$-free graphs. Ho\`ang \cite{Ho} conjectured that
+every nonempty $P_5$-free graph admits such a removal. Our argument
+gives the numerical bound directly and leaves this structural question
+undecided.
 
 All graphs are finite, simple and undirected. We write $\chi$ and $\omega$
 for chromatic number and clique number. An $H$-free graph has no induced
@@ -72,11 +89,8 @@ There is a multicoloring with $P_v\subseteq S_v^2$ and $|P_v|=b_v^2$
 for every $v$. In particular, $\chi_{b^2}(G)\leq\omega_b(G)^2$.
 \end{theorem}
 
-The list at $v$ is the entire square $S_v^2$. Once $Q$ and its labels
-are fixed, all these lists are determined. Since there are no loops,
-$S_q=L_q$ for $q\in Q$, so each clique vertex uses its whole square.
-The multicoloring is integral in the sense that each pair is taken
-whole or omitted at a vertex.
+Since there are no loops, $S_q=L_q$ for $q\in Q$, so each clique
+vertex uses its whole square.
 
 \begin{corollary}\label{cor:ordinary}
 Every $P_5$-free graph $G$ satisfies $\chi(G)\leq\omega(G)^2$.
@@ -85,6 +99,36 @@ Every $P_5$-free graph $G$ satisfies $\chi(G)\leq\omega(G)^2$.
 Set $b_v=1$ for every vertex. Each vertex then takes one of the
 $|L|^2=\omega(G)^2$ ordered pairs.
 \end{proof}
+
+Order $L$ arbitrarily. We can prescribe how many pairs each vertex
+takes on each side of the diagonal.
+
+\begin{theorem}[Ordered refinement]\label{thm:ordered}
+Under the hypotheses of Theorem~\ref{thm:main}, for every total order
+on $L$ one can choose the sets $P_v$ in that theorem so that
+\[
+  |\{(i,j)\in P_v:i\leq j\}|=\binom{b_v+1}{2},\qquad
+  |\{(i,j)\in P_v:i>j\}|=\binom{b_v}{2}.
+\]
+In particular, writing $T(k)=\binom{k+1}{2}$,
+\[
+  \chi_{T(b)}(G)\leq T(\omega_b(G)),\qquad
+  \chi(G)\leq T(\omega(G)),
+\]
+where $T(b)_v=T(b_v)$.
+\end{theorem}
+
+The first bound uses just the pairs on or above the diagonal.
+For the second take unit weights. Already a pentagon needs all
+$T(2)=3$ colors. For clique number three the largest ordinary
+chromatic number is five \cite{ELMM}, below $T(3)=6$.
+For every $k\geq2$ the prescribed lists can force
+$T(k)$ colors even on a graph of clique number $k$ and chromatic
+number $k+1$ (Section~\ref{sec:variants}).
+For ordinary coloring at large clique number a logarithmic gap remains
+between this upper bound and the lower bound furnished by complements
+of triangle-free graphs \cite{Kim}. Appendix~\ref{sec:sharp} gives a
+self-contained proof that the exponent two cannot be reduced.
 
 \paragraph{Why the list restriction matters.}
 A bound of $\omega^2$ on the choice number would require a coloring
@@ -111,11 +155,11 @@ generally, for that class they proved
 \]
 for arbitrary nonnegative integer demands.
 They reserve colors for modules of nonneighbors of a chosen vertex.
-Here we allow induced pentagons and prescribe the lists. Our
-constant-one bound for multicoloring applies to square demands.
-For arbitrary demands three applications give
-$\chi_d(G)\leq(40/21)W(d)^2$ on all $P_5$-free graphs
-(Section~\ref{sec:variants}).
+Here induced pentagons are allowed. In addition to the prescribed
+lists for square and triangular demands, we obtain
+$\chi_d(G)\leq(57/50)W(d)^2$ for arbitrary nonnegative integer demands
+(Section~\ref{sec:variants}). Their constant one for arbitrary
+demands is stronger on the subclass they consider.
 
 Wu and Peng \cite[Theorem~1.1]{WP} obtained a fractional coloring of cost at most
 $\omega_b(G)^2$ for demands $b_v^2$ with real nonnegative weights.
@@ -127,35 +171,36 @@ coordinate the choices made in different rows.
 \paragraph{Proof overview.}
 Take the disjoint union of a pentagon and a single edge. With unit weights,
 choose the edge as $Q$, with labels $1$ and $2$.
-For either fixed first label, the pentagon has only two second labels.
-Coloring the whole pentagon separately in each row fails, since it needs
-three colors. Together the two rows of the label square offer four ordered pairs.
+A fixed first label leaves only two second labels for the pentagon,
+which needs three colors. Pooling both rows gives four pairs, and
+even the three pairs $(1,1),(1,2),(2,2)$ suffice.
 
-We decompose each row by unions and joins, using Hall's condition to
-allocate second labels until we reach a singleton or a prime step.
-These stops synchronize across rows. At a prime step we pool the incoming
-pairs and color the quotient on its children once by induction. At the next stop let $r$
-be the residual demand before squaring and $s$ the number of rows.
-A group of $a$ rows uses $x$ tokens from the old palette and
-$r-x$ new second labels. The old tokens give $x^2$ pairs, while each
-new label works in all $a$ rows. Summing $s(x^2+a(r-x))\geq ar^2$ over the groups
-guarantees $r^2$ pairs in total. To prove properness we trace one
-pair back along the row given by its first coordinate.
+In each row, unions and joins let us allocate second labels by
+Hall's theorem. We stop at singletons and at graphs connected both
+in the graph and in the complement. A stop appears in every row
+containing it. We can therefore pool the incoming colors and color
+one quotient for all these rows. To check properness we follow an
+actual pair back up the row given by its first coordinate.
 
-The example in Section~\ref{sec:example} shows how two different prime
-steps can supply the same vertex. Appendix~\ref{sec:sharp} proves
-sharpness of the exponent. It does not assert asymptotic optimality of
-the leading constant for ordinary coloring.
+The difficulty with keeping only $i\leq j$ is that the rows now have
+different lengths. If a stop needs $T(r)$ colors, compare each incoming
+group of rows with the part of the triangle on the first $r$ common
+labels that lies in those rows. The old colors can be counted as a
+smaller triangle placed at the beginning of the group. The newly
+available second labels then supply the balance. This comparison
+uses only cardinalities, so the quotient coloring can rename its colors
+freely. Section~\ref{sec:example} illustrates the count when a vertex
+receives colors from two different quotients.
 
 \section{Rows and their common subgraphs}\label{sec:rows}
 
-We induct on $|V(G)|$. The empty graph needs no colors. Delete vertices
+We prove Theorems~\ref{thm:main} and~\ref{thm:ordered} by induction on
+$|V(G)|$. The empty graph needs no colors. Delete vertices
 of weight zero, if any, and restrict $Q$ to the remaining graph.
 This preserves all labels and the maximum clique weight. Apply induction
 and restore the deleted vertices with empty sets. We may thus assume
 positive weights. We identify a vertex set with its induced graph.
 
-\pagebreak
 For $i\in L$, the \emph{row} $B_i=\{v:i\in S_v\}$ consists of the
 vertices that may use $i$ as first coordinate. Its label owner is
 isolated in $B_i$. Write $\U(C)=\bigcup_{v\in C}S_v$. For every clique $C$,
@@ -318,49 +363,59 @@ The component hypothesis persists by the restriction argument in
 Lemma~\ref{lem:row}, and \eqref{eq:hall} still holds. The target for
 each first stop is unchanged and distinct children are anticomplete.
 
-At a join discard tokens with empty support. Call a token \emph{shared}
-if it meets at least two children and \emph{local} otherwise. The support
-of a shared token is connected by the join edges. It is therefore a
-module and covers each child it meets by Lemma~\ref{lem:tree}.
-For a child $Y$ let
+At a join let $A_Y$ be the tokens covering the child $Y$, and let
+$t_Y$ be the maximum in \eqref{eq:target} with $Y$ in place of $D$.
+For any set $\mathcal A$ of children, unite cliques attaining these
+maxima. The union is a clique. Every token meeting it either belongs
+to $\bigcup_{Y\in\mathcal A}A_Y$ or was subtracted at least once.
+Hence \eqref{eq:hall} gives
 \[
- t_Y=\max_{C\text{ clique in }Y}
-       \bigl(b(C)-\#\{\text{local tokens meeting }C\}\bigr).
+         \sum_{Y\in\mathcal A} t_Y
+         \leq \Bigl|\bigcup_{Y\in\mathcal A}A_Y\Bigr|.
 \]
-For any set $\mathcal A$ of children, take a witnessing clique in each
-and unite them. The union is a clique, and each local token meets at
-most one of the chosen cliques. Subtracting their local counts from
-\eqref{eq:hall} gives
-\[
- \sum_{Y\in\mathcal A} t_Y
- \leq \#\{\text{shared tokens meeting some }Y\in\mathcal A\}.
-\]
+By Hall's theorem we may reserve disjoint sets of $t_Y$ tokens from
+$A_Y$ for the children. Indeed, give each of $t_Y$ copies of $Y$ the
+neighborhood $A_Y$ and apply the inequality to the children represented
+in any set of copies. If a maximum matching misses a copy, start there
+and follow unmatched edges to tokens and matched edges back to copies.
+No reached token can be unmatched, since reversing an augmenting path
+would enlarge the matching. Thus the reached copies have as neighbors
+exactly the reached tokens, all matched to reached copies other than
+the starting one. This contradicts the inequality.
 
-Make $t_Y$ copies of $Y$ and link each to the shared tokens covering
-$Y$. Any set of copies has at least as many neighbors as copies, by
-applying the inequality to the children represented. To see that all
-copies can be matched, start from an unmatched copy in a maximum
-matching. Follow unmatched edges to tokens and matched edges back to
-copies. A reachable unmatched token gives an augmenting path, on which
-reversing membership increases the matching. Otherwise all reached
-tokens are matched to distinct reached copies other than the starting
-one. These tokens comprise the entire neighborhood of the reached
-copies, contradicting the inequality.
-
-Give each child its local tokens and the shared tokens matched to its
-copies. This restores \eqref{eq:hall} there by the definition of $t_Y$.
-The component condition persists by restriction. Each removed token was
-absent or full on that child, so it contributed nothing to the count
-subtracted in \eqref{eq:target} at any first stop below it. Induction
-within the children now suffices, since their token sets are disjoint.
+Within each child keep the reserved tokens and all tokens meeting
+it only in part. This preserves \eqref{eq:hall} by the definition
+of $t_Y$. Discarding a covering token does not change the subtraction
+in \eqref{eq:target} at any stop inside that child. The component
+condition again passes to restrictions. Finally a token meeting two
+children has connected support by the join edges. Its support is then
+a module, so it covers every child it meets by Lemma~\ref{lem:tree}.
+Thus it survives in at most one child. Induction now gives the required
+allocation.
 \end{proof}
 
 \section{Coloring a quotient and passing colors to its children}
 \label{sec:quotient}
 
-Suppose a stop $X$ has a palette $\calP_X\subseteq S_X^2$ of $r(X)^2$
-colors. We describe how to pass colors on. Section~\ref{sec:finish}
-verifies that each stop receives enough colors.
+We use the same construction with three choices of permitted pairs.
+For subsets $A,B$ of a common ordered set let $R(A,B)$ consist of the
+pairs in $A\times B$ satisfying the chosen condition below.
+Write $R(A)=R(A,A)$ and $f(k)=|R(A)|$ when $|A|=k$.
+\[
+\begin{array}{c|ccc}
+ \text{condition on }(i,j)&\text{none}&i\leq j&i<j\\ \hline
+ f(k)& k^2 & \binom{k+1}{2} & \binom{k}{2}
+\end{array}
+\]
+In each case we seek $f(b_v)$ colors in $R(S_v)$ at $v$.
+We run the two ordered cases independently, reversing the order
+in the strict case. Their palettes are disjoint and together give
+Theorem~\ref{thm:ordered}. We include the direct square count because
+it admits an order-free budget identity.
+
+Suppose a stop $X$ has a palette $\calP_X\subseteq R(S_X)$ of
+$f(r(X))$ colors. We describe how to pass colors on.
+Section~\ref{sec:finish} verifies that every stop receives enough.
 
 \subsection{One quotient for all rows of a stop}
 
@@ -398,11 +453,17 @@ disjoint. Thus
 Empty witnesses are allowed.
 \end{proof}
 
-By induction on graph order, $J$ has a multicoloring with demands
-$y_Y^2$ using at most $\omega_y(J)^2\leq r(X)^2$ colors. Inject its
-entire color set into $\calP_X$ by one common renaming. This gives each
-child $Y$ a palette $F_Y$ of size $y_Y^2$, disjoint from $F_{Y'}$
-whenever $YY'$ is an edge of $J$. Only the numerical bound is needed in this step.
+In fact $\omega_y(J)=r(X)$. Any clique in $X$ meets a clique of
+children, and the disjointness just proved splits its deficit into
+a sum of child deficits, each at most $y_Y$.
+
+By induction on graph order in the chosen case, $J$ has a multicoloring
+with demands $f(y_Y)$ using at most $f(\omega_y(J))\leq f(r(X))$ colors.
+For this application choose any maximum-weight clique of $J$ and any
+order on its labels. Only the numerical bound is needed. Inject the
+entire color set into $\calP_X$ by one common renaming. Each child
+$Y$ receives a palette $F_Y$ of size $f(y_Y)$, disjoint from $F_{Y'}$
+whenever $YY'$ is an edge of $J$.
 
 \subsection{Two applications of token allocation}\label{sec:deliver}
 
@@ -412,7 +473,7 @@ token for each $j\in L$, supported on $B_j\cap H$. The hypotheses
 follow from Lemma~\ref{lem:row} and \eqref{eq:clique}.
 At a first stop $D$ the tokens meeting $C\subseteq D$ but not covering
 $D$ are the labels in $\U(C)\setminus S_D$. Thus the assigned set
-$T_D\subseteq S_D$ has size $r(D)$. Deliver $\{i\}\times T_D$ to $D$.
+$T_D\subseteq S_D$ has size $r(D)$. Deliver $R(\{i\},T_D)$ to $D$.
 
 \paragraph{Continuing below a prime step.}
 Fix a child $Y$ of $X$. Make a single application to $H=Y$ for all
@@ -429,27 +490,28 @@ application. Since $S_X\subseteq S_D$, the count subtracted in
  x=|M_D'|,\qquad T_D\subseteq S_D\setminus S_X,\qquad x+|T_D|=r(D).
 \end{equation}
 
-Choose one bijection $\phi_Y:M_Y^2\to F_Y$ for the whole child.
+Order $M_Y$ arbitrarily and choose one bijection
+$\phi_Y:R(M_Y)\to F_Y$ for the whole child.
 Deliver to $D$ the set of actual ordered pairs
 \begin{equation}\label{eq:delivery}
-              \phi_Y\bigl((M_D')^2\bigr)\ \cup\ (S_X\times T_D).
+              \phi_Y\bigl(R(M_D')\bigr)\ \cup\ R(S_X,T_D).
 \end{equation}
 The bijection selects colors already present in $F_Y$ and does not
-change their coordinates. The two sets lie in $S_D^2$ and are disjoint
+change their coordinates. The two sets lie in $R(S_D)$ and are disjoint
 because only the first uses second labels in $S_X$. For $y_Y=0$ the
 bijection is empty.
 
 Completely joined first stops within $Y$ get disjoint deliveries.
 Indeed, their assigned placeholder sets are disjoint, as are their
 assigned sets of second labels. Using the same bijection on the two
-placeholder squares preserves disjointness. The same conclusion holds
+sets of placeholder pairs preserves disjointness. The same conclusion holds
 for the initial application in a row. Across adjacent children of $X$,
 the palettes $F_Y$ are disjoint by the quotient coloring and no label
 outside $S_X$ occurs on both sides by Lemma~\ref{lem:quotient}.
 
 \section{Pooling the incoming colors}\label{sec:finish}
 
-\subsection{The integer budget}
+\subsection{Counting by groups of rows}
 
 Make all initial deliveries, then process the distinct stops in decreasing
 order of size, breaking ties arbitrarily. Each predecessor of $D$ strictly
@@ -460,13 +522,16 @@ Write $s=s_D>0$ and $r=r(D)$.
 
 By Lemma~\ref{lem:sync}, the groups of
 incoming rows partition $S_D$. Colors from different groups are disjoint
-by their actual first coordinates. For the group $S_X$ of size $a$,
-\eqref{eq:delivery} supplies $x^2+a(r-x)$ colors, and
+by their actual first coordinates. A group $A=S_X$ of size $a$ supplies
+$f(x)+|R(A,T_D)|$ colors by \eqref{eq:delivery}, where
 \[
  0\leq x\leq r,\qquad x\leq y_Y\leq r(X)\leq a,\qquad
  0\leq r-x\leq s-a.
 \]
 The last inequality counts the available labels in $S_D\setminus S_X$.
+
+\paragraph{The square.}
+Here the contribution is $x^2+a(r-x)$.
 
 \begin{lemma}\label{lem:budget}
 Under these inequalities,
@@ -485,11 +550,39 @@ Substituting $r=x+u$, $a=x+v$ and $s=a+u+w$ gives
 An initial row contributes $r$ colors and $sr\geq r^2$.
 Multiply each contribution by $s$ and sum over the partition.
 The sum is at least $sr^2$, so $D$ receives at least $r^2$ distinct
-colors. Retain any $r^2$ of them as $\calP_D$. For a nonsingleton stop
+colors.
+
+\paragraph{The two triangles.}
+Let $I$ be the first $r$ elements of $S_D$. We show that each group
+$A$ contributes at least $|R(A,I)|$. For every $r$-element subset
+$U$ of $S_D$,
+\[
+                        |R(A,U)|\geq |R(A,I)|.
+\]
+Indeed, moving the second coordinate to the right never destroys
+$i\leq j$ or $i<j$. Compare the two sets of second coordinates in
+increasing order. This proves the claim for an initial row by taking
+$A=\{i\}$ and $U=T_D$.
+
+For a predecessor group let $E$ be the first $x$ elements of $A$.
+No element of $A\setminus E$ precedes or equals an element of $E$,
+so $R(A,E)=R(E)$ has size $f(x)$. Since $T_D$ is disjoint from $A$,
+$E\cup T_D$ is an $r$-element subset of $S_D$. Consequently
+\[
+ f(x)+|R(A,T_D)|=|R(A,E\cup T_D)|\geq |R(A,I)|.
+\]
+Here $E$ is used only to count. The old colors themselves may lie
+anywhere in $R(A)$. Summing over the groups gives
+$|R(S_D,I)|=|R(I)|=f(r)$ as required. The argument includes $x=0$
+and $r=0$.
+
+\paragraph{Retention.}
+Keep any $f(r)$ incoming colors as $\calP_D$. At a nonsingleton stop
 perform the quotient coloring and deliveries of Section~\ref{sec:quotient}.
-For a leaf $D=\{v\}$ set $P_v=\calP_D$. Every vertex occurs at a leaf
-and $|P_v|=b_v^2$ by \eqref{eq:res}. The size order is valid even when
-two incomparable stops contribute to the same leaf.
+At a leaf $D=\{v\}$ set $P_v=\calP_D$. Every vertex occurs at a leaf,
+and $|P_v|=f(b_v)$ by \eqref{eq:res}. In the strict case a positive
+weight of one calls for the empty set, which causes no change to the
+row construction.
 
 \subsection{Following one actual pair}\label{sec:proper}
 
@@ -504,36 +597,23 @@ In particular, once $j$ is common at a stop, it stays common at each
 descendant stop. If a leaf below that stop uses $(i,j)$, tracing back
 therefore forces its delivery to the stop.
 
-The bijections in \eqref{eq:delivery} act on placeholders. They leave
-the coordinates of the actual pairs unchanged.
+Suppose adjacent vertices $u,v$ use $(i,j)$. Follow the successive
+stops containing them in row $i$ until their paths separate. Let
+$D_u,D_v$ be the first distinct stops. They are disjoint modules of
+$B_i$, hence completely joined. They are either first stops of the
+row or follow the same predecessor $X$. In the latter case their
+deliveries come from the same child of $X$ or from adjacent children.
+In all cases their deliveries are disjoint by Section~\ref{sec:deliver}.
 
-Suppose adjacent vertices $u,v$ both receive $(i,j)$ at their leaves.
-Let $Z$ be the lowest node of the tree of $B_i$ containing both, and
-$Y_u,Y_v$ its children containing them respectively. These are distinct
-and completely joined. In particular $Z$ is not a union.
-
-\paragraph{Prime step.}
-If $j\notin S_Z$, the two children could not both meet $B_j$ by
-Lemma~\ref{lem:quotient}. If $j\in S_Z$, trace the pair up both paths.
-It must pass through both $F_{Y_u}$ and $F_{Y_v}$, contradicting the
-quotient coloring.
-
-\paragraph{Join.}
-The support $B_j\cap Z$ meets both $Y_u$ and $Y_v$, so it is connected
-by the join edges. Lemma~\ref{lem:row} makes it a module of $Z$.
-By Lemma~\ref{lem:tree} it contains every child it meets, in particular
-$Y_u$ and $Y_v$. It may miss other children of $Z$.
-
-Consider the application of Lemma~\ref{lem:tokens} that visits $Z$ in
-row $i$. This is the initial application for $i$ or the application in
-a child of the nearest strict ancestor stop of $Z$. Let $D_u,D_v$ be
-its first stops on the two paths. They lie in $Y_u,Y_v$ respectively.
-Thus $j$ is common at both stops and at every later stop on those paths.
-Tracing back forces $(i,j)$ to have been delivered to both $D_u$ and
-$D_v$ in this same application. These stops are completely joined, so
-their deliveries are disjoint by Section~\ref{sec:deliver}. This final
-contradiction proves properness and completes the induction for
-Theorem~\ref{thm:main}.\hfill$\square$
+It remains to see why the pair could not have entered later.
+The component $K$ of $B_i\cap B_j$ containing the edge $uv$ is
+a module of $B_i$. If $z\in D_u\setminus K$, then $z$ sees $v$,
+hence all of $K$. Thus $D_u\setminus K$ is complete to the nonempty
+set $D_u\cap K$, contrary to connectedness of the complement of $D_u$.
+So $D_u\subseteq K$ and likewise $D_v\subseteq K$. Now $j$ is common
+at both stops. Tracing back forces the pair into both deliveries,
+a contradiction. This proves properness and completes the induction
+in all three cases.\hfill$\square$
 
 \section{Eleven vertices and two predecessors}\label{sec:example}
 
@@ -585,8 +665,9 @@ and no two pentagon vertices have the same neighbors outside the pair.
 Here $S_{X_A}=A$. In \eqref{eq:child} the three outside labels in $B$
 reduce the weight of $v$ from four to one. All five child weights are
 therefore one. In \eqref{eq:res} the same subtraction applies exactly
-to cliques containing $v$, giving $r(X_A)=2$. The pentagon has four
-pooled colors available. The situation for $X_B$ is symmetric.
+to cliques containing $v$, giving $r(X_A)=2$. In the square
+construction the pentagon receives two pairs in each of its three
+rows and retains four of the six. The situation for $X_B$ is symmetric.
 
 The leaf $\{v\}$ has predecessors $X_A$ and $X_B$. From $X_A$ it needs
 four tokens, forcing the one placeholder and all three labels of $B$.
@@ -600,31 +681,158 @@ The vertex $v$ can keep any sixteen of the twenty colors.
 \end{array}
 \]
 
+For the upper triangle put $A$ before $B$. In each pentagon the
+first row contributes two pairs, the second one or two, and the last
+at most one. Of the three to five pairs received, three are retained.
+At $v$ the old colors still contribute one each, but
+only $A\times B$ survives among the two rectangles. The deliveries
+have sizes ten and one, and $v$ keeps $T(4)=10$ colors.
+Below the diagonal neither child of weight one contributes an old
+color at $v$. Only $B\times A$ remains, from which $v$ keeps six
+pairs. These counts explain why we compare with an initial segment
+instead of charging each group in proportion to its size.
+
 \section{The role of the lists and the demands}\label{sec:variants}
 
-\paragraph{Which properties of the lists suffice?}
+\subsection{Sharpness for the prescribed lists}
+
+Fix $k\geq2$ and take a $k$-clique $Q$ with labels $1,\ldots,k$ and
+unit weights throughout. For each $i<j$ add a pentagon $H_{ij}$,
+complete to $Q\setminus\{i,j\}$ and anticomplete to $\{i,j\}$,
+identifying clique vertices with their labels. Distinct pentagons
+are anticomplete. A clique using a pentagon has size at most
+$2+(k-2)=k$.
+
+This graph is $P_5$-free. A pentagon is a module. An induced $P_5$
+meeting it and its exterior could use at most one of its vertices,
+since $P_5$ has no proper module of size at least two. Indeed, an
+outside neighbor bounds the size of such a module by two, and no two
+path vertices have the same neighbors outside the pair. With at most
+one vertex per pentagon we have a clique and a stable set, which
+cannot induce two disjoint edges as the first and last edges of $P_5$.
+
+The clique vertices force all $k$ diagonal pairs. On $H_{ij}$ only
+the four pairs in $\{i,j\}^2$ are available, and three colors are
+necessary. Hence at least one of $(i,j),(j,i)$ must occur for each
+$i<j$, even without the order restriction. This forces
+$k+\binom{k}{2}=T(k)$ distinct colors. In an ordinary coloring
+the same extra color can serve every pentagon together with $i,j$.
+Conversely $H_{ij}$ and its $k-2$ clique neighbors need $k+1$ colors.
+
+\subsection{A sufficient condition on the lists}
 Keep $G$ and $b$ as in Theorem~\ref{thm:main}. The sets $S_v$ have two properties.
 First, each clique $C$ satisfies $b(C)\leq|\bigcup_{v\in C} S_v|$.
 Second, for $B_i=\{v:i\in S_v\}$, each component of $B_i\cap B_j$
-is a module in both rows. These two conditions suffice for the same
-assignment of $b_v^2$ pairs from $S_v^2$ for \emph{any} finite sets
-$S_v$ on a $P_5$-free graph.
+is a module in both rows. For \emph{any} finite sets $S_v$ satisfying
+these two conditions on a $P_5$-free graph, order their union arbitrarily.
+One can assign pairs from $S_v^2$ with the two counts of
+Theorem~\ref{thm:ordered} at each vertex and disjoint sets at adjacent
+vertices. Here the size of the label union replaces $\omega_b(G)$
+in the bounds on the total palette. Two isolated unit vertices with
+disjoint singleton lists already require two distinct pairs.
 
-Indeed, discard zero weights as before. The component condition passes
+Indeed, discard vertices of weight zero and any labels that no longer
+occur. The component condition passes
 to restrictions by the last step of Lemma~\ref{lem:row}, so the stops
 synchronize and both token allocations apply. The only other use of a
 label owner was to ensure that a quotient has fewer vertices than $G$.
-Now Theorem~\ref{thm:main} is available on every $P_5$-free quotient,
-even one of the same order. Its numerical bound supplies the palettes
-$F_Y$ directly. The deliveries and the proof of properness are unchanged.
+The bound for each of the three choices of $f$ is now available
+on every $P_5$-free quotient, even one of the same order. It supplies
+the palettes $F_Y$ directly. The deliveries and the proof of properness are unchanged.
 
-\paragraph{Arbitrary integer demands.}
-For $G$ still $P_5$-free, rounding $\sqrt{d_v}$ up to an integer
-gives $\chi_d(G)\leq 2W(d)^2$, since $(k+1)^2\leq 2(k^2+1)$ for
-integers $k\geq0$. Three applications of Theorem~\ref{thm:main} give
+\subsection{Arbitrary integer demands}
+
+For arbitrary nonnegative integer demands $d_v$, with $W=W(d)$ as in
+the introduction, we obtain
 \[
-                  \chi_d(G)\leq \frac{40}{21}\,W(d)^2 .
+                       \chi_d(G)\leq\frac{57}{50} W^2.
 \]
+We give the reduction and the finite arithmetic separately. The
+reduction permits a choice of rounding rule depending on $W$, provided
+the same rule is used at every vertex.
+
+\paragraph{Rounding by triangular numbers.}
+For a finite sequence $c$ of positive coefficients put
+\[
+ F_c(z)=\sum_{a\in c} T(\lfloor\sqrt{az}\rfloor).
+\]
+If $F_c(t)\geq t$ for every nonnegative integer $t$, then
+$\chi_d(G)\leq F_c(W^2)$. Indeed, use Theorem~\ref{thm:ordered} on
+separate palettes with weights $\lfloor\sqrt{a d_v}\rfloor$.
+Each clique has weight at most $\sqrt a\,W$ and excess colors at
+a vertex can be discarded.
+
+For a single palette $a=16/7$ suffices. If $k$ is the least nonnegative
+integer with $T(k)\geq t>0$, then $t\geq k(k-1)/2+1$ and
+\[
+                    16t-7k^2\geq(k-4)^2.
+\]
+Demand seven forces $a\geq16/7$ for this rule. One palette therefore
+gives $\chi_d(G)\leq (8/7)W^2+(2/\sqrt7)W$. Using several palettes
+lets us compensate for a jump of one floor by choosing another rule.
+
+\paragraph{The five choices.}
+Write $m=|c|$ and $s=\sum_{a\in c}a$. For $u\geq0$ we have
+$u^2-u\leq 2T(\lfloor u\rfloor)\leq u^2+u$. Cauchy--Schwarz gives
+\begin{equation}\label{eq:estimate}
+                 |2F_c(z)-sz|\leq \sqrt{msz}\qquad(z\geq0).
+\end{equation}
+Each row below satisfies $s>2$, so $F_c(t)\geq t$ from
+$N=\lceil ms/(s-2)^2\rceil$ onwards. For the remaining tests start
+at $t=1$, check $F_c(t)\geq t$ and replace $t$ by $F_c(t)+1$ until
+$t\geq N$. Monotonicity covers the skipped integers. The last
+columns give the number of tests and the final value of $t$.
+\[
+\begin{array}{c|l|rrr}
+ &c&N&\text{tests}&t\\ \hline
+ A&(16/7)&28&7&29\\
+ B&(13/7,1/2)&37&11&47\\
+ C&(5/4,2/3,4/11)&88&18&89\\
+ D&(1,16/23,25/47)&130&22&148\\
+ E&(1,3/5,1/3,4/23,1/14,1/22)&266&33&281
+\end{array}
+\]
+
+\paragraph{Choosing a row.}
+Put $z=W^2$. For $z<4$ the positive demands form a stable set,
+so $\chi_d(G)\leq z$. For $z\geq2500$ use row $D$ in
+\eqref{eq:estimate}. Here $s=2408/1081$ and
+$s+\sqrt{3s}/50<57/25$.
+
+For $4\leq z<2500$ the following table gives consecutive intervals
+on which a single row suffices. Start at $u=4$. For each letter $c$
+read from left to right, put
+\[
+ k_a=\lfloor\sqrt{au}\rfloor\quad(a\in c),\qquad
+ v=\min_{a\in c}\frac{(k_a+1)^2}{a}.
+\]
+On $[u,v)$ the function $F_c$ is constant, so its ratio to $z$ is
+at most $\sum_{a\in c}T(k_a)/u$. Record this ratio and replace $u$
+by $v$. The last two columns give the new endpoint and the largest
+recorded ratio in each block of twenty steps.
+\[
+\begin{array}{r|l|rr}
+ u&\text{successive rows}&\text{end}&\text{maximum}\\ \hline
+ 4&\mathtt{BCABDCDEDBCDDADBECEE}&48&26/23\\
+ 48&\mathtt{CABEECDEDADEEDEAEDDC}&150&57/50\\
+ 150&\mathtt{ADCEDCADAEEDCDDDADEE}&980/3&57/50\\
+ 980/3&\mathtt{CEDDCDDEDADECEDCDDCD}&15228/25&277/243\\
+ 15228/25&\mathtt{DEDDDEDCDDEEDDDECEDD}&27072/25&223/196\\
+ 27072/25&\mathtt{ADDEEAEDEDEDDEDEDDAE}&1694&7564/6647\\
+ 1694&\mathtt{DCDDDDDEDDDDDEDDCDDE}&2500&2617/2300
+\end{array}
+\]
+For example the first step uses $k_a=2,1$ in row $B$, costs four
+colors and ends at $63/13$. All entries use integer comparisons
+$k^2q\leq p<(k+1)^2q$ for $au=p/q$. Every recorded ratio is at
+most $57/50$. At $z=100$ rows $A$ through $E$ give
+$120,119,123,119,114$, respectively. Thus the constant is exact for
+the minimum of these five estimates on $z\geq4$. This equality
+concerns the estimates alone.
+
+\paragraph{Comparison with square demands.}
+Using only the square palettes of Theorem~\ref{thm:main}, the
+corresponding fixed-coefficient rule has optimal charge $40/21$.
 For $c\in\{1,4/7,1/3\}$ use weights $\lfloor\sqrt{c\,d_v}\rfloor$ and a
 separate palette. Each clique has weight at most $\sqrt c\,W(d)$,
 so these palettes together cost at most $(1+4/7+1/3)W(d)^2$ colors.
@@ -641,16 +849,76 @@ For $n=\lfloor\sqrt t\rfloor\geq5$, the last two floors are at least
 $\lfloor3n/4\rfloor\geq n/2$ and $\lfloor n/2\rfloor\geq(n-1)/2$.
 Their squares sum to at least $(n^2+(n-1)^2)/4\geq 2n\geq t-n^2$.
 
-The factor $40/21$ is best for this particular rounding rule with any
-fixed finite sequence $c_1\geq c_2\geq\cdots\geq0$ and total charge
-$\sum_i c_i$. Pad with zeros. Suppose the charge is smaller and
-$\sum_i\lfloor\sqrt{c_i t}\rfloor^2\geq t$ for every integer $t\geq0$.
-Taking $t=1,2$ forces $c_1\geq1$ and $c_2\geq1/2$.
-If $c_1\geq4/3$, then $c_1<3/2$, $c_2<2/3$ and $c_3<1/6$,
-so the sum at $t=6$ is at most $4+1$. Otherwise $t=3$ forces $c_3\geq1/3$.
-Now $c_1<9/7$, $c_2<4/7$ and $c_4<1/7$, so the sum at $t=7$ is at most
-$4+1+1$. This proves optimality within the rule. It gives no lower
-bound on the best constant for multicoloring itself.
+\paragraph{The limit of the rounding argument.}
+Call a sequence $c$ admissible if $F_c(t)\geq t$ at every nonnegative
+integer. How much can we gain by allowing arbitrarily many palettes?
+Even if we choose a new admissible sequence for each $z$, we have
+\[
+ \lim_{z\to\infty}\frac{\inf_c F_c(z)}{z}
+   =\frac{29542}{26565},
+\]
+where the infimum runs over admissible finite sequences.
+Replacing $T(k)$ by $k^2$ in both the admissibility condition and
+the objective gives the corresponding limit $40/21$.
+These are restrictions on the two rounding arguments alone.
+
+Here is a short finite calculation proving both lower bounds.
+Use $g(k)=T(k)$ or $g(k)=k^2$ and put
+$H_c(t)=\sum_{a\in c}g(\lfloor\sqrt{at}\rfloor)$.
+We claim that $H_c(t)\geq t$ for $1\leq t\leq h$ already forces
+$\sum_{a\in c}a\geq S$, where
+\[
+  (h,S)=(48,59084/26565)\quad\text{or}\quad(7,40/21),
+\]
+respectively. Start with the empty sequence. At each sequence $c$
+find the least positive integer $t\leq h$ with $H_c(t)<t$.
+For each distinct entry $a$
+of $c$, and also for one appended zero, replace that entry by
+\[
+                (\lfloor\sqrt{at}\rfloor+1)^2/t .
+\]
+Keep only sequences of sum strictly less than $S$, sort them in
+decreasing order, omit zeros and discard duplicates and previously
+visited sequences. For example, from $(1)$ the failed test is two.
+The possible successors before the sum test are $(2)$ and $(1,1/2)$.
+
+The table gives all first failed tests, with multiplicities, at each
+successive depth, starting at depth zero and processing one level
+at a time. Each search ends with an empty next level.
+\[
+\begin{array}{c|l|l}
+ & T(k)& k^2\\ \hline
+ 0&1&1\\
+ 1&2&2\\
+ 2&3,4&3\\
+ 3&5,6&6,7\\
+ 4&6,7,8,10,13&\\
+ 5&11,11,14,15,15,16,21,23&\\
+ 6&13,15,21,21,21,22,22,23,23,23,35,46,47&\\
+ 7&20,22,22,22,23,23,23,35,45,48&\\
+ 8&23,24,24,24,43&
+\end{array}
+\]
+To see why this suffices, suppose a sequence of sum below $S$ passes
+all $h$ tests. Pad with zeros and compare sorted sequences coordinate
+by coordinate. The proposed sequence dominates the empty one.
+At any dominated sequence failing at $t$, some coordinate must
+advance to at least the next breakpoint displayed above. Thus the
+proposed sequence dominates a successor, even after sorting. This
+contradicts maximality of the sum of a dominated sequence among the
+finitely many visited ones.
+
+Finally, entries below $1/h$ do nothing in the first $h$ tests.
+The remaining entries have sum at least $S$. For each such $a$,
+\[
+ 2T(\lfloor\sqrt{az}\rfloor)\geq az-\sqrt{az}
+                       \geq a(z-\sqrt{hz}).
+\]
+For squares use $\lfloor\sqrt{az}\rfloor^2\geq a(z-2\sqrt{hz})$.
+Summing for sufficiently large $z$ proves the lower bounds uniformly
+in $c$. Row $E$ has sum $59084/26565$ and attains the triangular
+limit by \eqref{eq:estimate}. The three square coefficients above
+have sum $40/21$ and attain the square limit.
 
 \appendix
 \section{Sharpness of the exponent}\label{sec:sharp}
@@ -748,28 +1016,27 @@ For $0\leq d<2$ we obtain
 For $d<0$ use the case $d=0$ and $\omega(G)\geq1$.
 \end{proof}
 
-\pagebreak
 \section*{Verification}
-The accompanying program constructs and checks list multicolorings for
-every maximum clique of each $P_5$-free isomorphism type through eight
-vertices with unit weights. It also tests weighted instances, including
-the example of Section~\ref{sec:example} and joins where a shared label
-misses a child. It checks the budget identity and the rounding rule on finite ranges,
-as well as arithmetic estimates used in Lemma~\ref{lem:ramsey}. The proofs above
-are independent of these computations.
+The numbered results require no computer verification. The companion
+Python program tests all three choices of permitted pairs on finite
+graphs and checks the two budget arguments on finite ranges.
+The bound for arbitrary demands in Section~\ref{sec:variants} uses
+the finite arithmetic displayed there. The program reproduces the
+rounding tables, checks every breakpoint of the five estimates on
+$[4,2500)$ and verifies both finite searches for the limiting constants.
 
-The companion Lean~4 archive proves all eleven numbered statements,
-including the prescribed lists of Theorem~\ref{thm:main} and the full
-range of real exponents in Proposition~\ref{prop:sharp}. Its proofs
-use only the standard axioms of propositional extensionality, choice
-and quotient soundness. The example in Section~\ref{sec:example}, the
-deductions in Section~\ref{sec:variants} and the Python checks are
-outside this formalization.
+The Lean~4 archive proves Theorem~\ref{thm:main} with its prescribed
+lists, Corollary~\ref{cor:ordinary}, all the numbered lemmas and
+Proposition~\ref{prop:sharp} for every real exponent below two.
+The exported proofs use only propositional extensionality, choice
+and quotient soundness. Theorem~\ref{thm:ordered}, the reverse
+inequality following Lemma~\ref{lem:quotient}, the examples and
+Section~\ref{sec:variants} are outside the formalization.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \small
 \raggedright
 \setlength{\itemsep}{4pt}
@@ -789,10 +1056,26 @@ Perfect coloring and linearly $\chi$-bound $P_6$-free graphs,
 \emph{J. Graph Theory} \textbf{54} (2007), no.~4, 293--306.
 \doi{10.1002/jgt.20212}.
 
+\bibitem{CS}
+M. Chudnovsky and V. Sivaraman, Perfect divisibility and 2-divisibility,
+\emph{J. Graph Theory} \textbf{90} (2019), no.~1, 54--60.
+\doi{10.1002/jgt.22367}.
+
+\bibitem{ELMM}
+L. Esperet, L. Lemoine, F. Maffray and G. Morel,
+The chromatic number of $\{P_5,K_4\}$-free graphs,
+\emph{Discrete Math.} \textbf{313} (2013), no.~6, 743--754.
+\doi{10.1016/j.disc.2012.12.019}.
+
 \bibitem{Gya}
 A. Gy\'arf\'as, Problems from the world surrounding perfect graphs,
 \emph{Applicationes Mathematicae} \textbf{19} (1987), nos.~3--4, 413--441.
 \doi{10.4064/am-19-3-4-413-441}.
+
+\bibitem{Ho}
+C. T. Ho\`ang, On the structure of perfectly divisible graphs,
+\emph{Discrete Math.} \textbf{349} (2026), no.~2, 114809.
+\doi{10.1016/j.disc.2025.114809}.
 
 \bibitem{Kim}
 J. H. Kim, The Ramsey number $R(3,t)$ has order of magnitude
@@ -801,7 +1084,8 @@ $t^2/\log t$, \emph{Random Structures Algorithms} \textbf{7}
 
 \bibitem{Ng}
 T. H. Nguyen, Polynomial $\chi$-boundedness for excluding $P_5$,
-preprint, December 2025, revised August 2026. \arxiv{2512.24907}.
+full text, revised August 2026. Preliminary version at FOCS 2026.
+\arxiv{2512.24907}.
 
 \bibitem{SSS}
 A. Scott, P. Seymour and S. Spirkl,

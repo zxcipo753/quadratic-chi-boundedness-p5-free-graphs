@@ -194,7 +194,20 @@ def matched(links, need):
     return out
 
 
-def construction(g, b, q=None, depth=0, trace=None):
+def volume(k, mode):
+    if mode == "square":
+        return k*k
+    assert mode in ("upper", "lower")
+    return k*(k + (1 if mode == "upper" else -1))//2
+
+
+def permitted(i, j, mode, ranks):
+    if mode == "square":
+        return True
+    return ranks[i] <= ranks[j] if mode == "upper" else ranks[i] > ranks[j]
+
+
+def construction(g, b, q=None, depth=0, trace=None, mode="square", ranks=None):
     """Return sets of actual pairs, recursively coloring induced quotients."""
     n = len(g)
     assert len(b) == n and all(isinstance(x, int) and x >= 0 for x in b)
@@ -208,25 +221,38 @@ def construction(g, b, q=None, depth=0, trace=None):
         counts["top level"] += 1
     owner = [v for v in bits(q) for _ in range(b[v])]
     assert len(owner) == W
+    if ranks is None:
+        ranks = range(W)
+    assert sorted(ranks) == list(range(W))
+
+    def size(k):
+        return volume(k, mode)
+
+    def allowed(i, j):
+        return permitted(i, j, mode, ranks)
+
+    def prefix(A, n):
+        return sorted(A, key=ranks.__getitem__, reverse=mode == "lower")[:n]
 
     def check(p):
         # No tree information is used in checking the returned certificate.
         assert len(p) == n
         for v, colors in enumerate(p):
-            assert len(colors) == b[v] ** 2
+            assert len(colors) == size(b[v])
             for i, j in colors:
                 assert 0 <= i < W and 0 <= j < W
+                assert allowed(i, j)
                 assert not (g[v] >> owner[i]) & 1 and not (g[v] >> owner[j]) & 1
             for u in bits(g[v]):
                 assert colors.isdisjoint(p[u])
-        assert len(set().union(*p)) <= W * W
+        assert len(set().union(*p)) <= size(W)
         return p
 
     if 0 in b:
         counts["zero deletions"] += 1
         vs = tuple(v for v in range(n) if b[v])
         res = construction(induced(g, vs), tuple(b[v] for v in vs),
-                           mask(k for k, v in enumerate(vs) if (q >> v) & 1), depth+1)
+                           mask(k for k, v in enumerate(vs) if (q >> v) & 1), depth+1, mode=mode, ranks=ranks)
         p = [set() for _ in g]
         for v, colors in zip(vs, res):
             p[v] = colors
@@ -315,8 +341,13 @@ def construction(g, b, q=None, depth=0, trace=None):
         support.update({j: h for j in fake})
         old = sorted(child_palette)
         random.shuffle(old)
-        assert len(old) == y*y and all(i in A and j in A for i, j in old)
-        pairs = dict(zip(product(fake, repeat=2), old))
+        assert len(old) == size(y) and all(i in A and j in A and allowed(i, j)
+                                           for i, j in old)
+        fake_rank = dict(zip(fake, random.sample(range(y), y)))
+        keys = [(i, j) for i, j in product(fake, repeat=2)
+                if permitted(i, j, mode, fake_rank)]
+        assert len(keys) == len(old)
+        pairs = dict(zip(keys, old))
         local_output = {}
 
         def debt(s, pool):
@@ -347,15 +378,27 @@ def construction(g, b, q=None, depth=0, trace=None):
                 rr, ss = r(s), len(S(s))
                 partial = [j for j in pool if support[j] & s != s]
                 assert debt(s, partial) == rr
-                allowed = [j for j in pool if support[j] & s == s]
-                assert len(allowed) >= rr
-                taken = random.sample(allowed, rr)
+                covering = [j for j in pool if support[j] & s == s]
+                assert len(covering) >= rr
+                taken = random.sample(covering, rr)
                 ph = [j for j in taken if j < 0]
                 real = {j for j in taken if j >= 0}
                 a, z = len(group), len(ph)
                 assert z <= y <= a and real <= S(s)-A
-                add = set(product(group, real)) | {pairs[t] for t in product(ph, repeat=2)}
-                assert len(add) == z*z + a*(rr-z) and ss*len(add) >= a*rr*rr
+                new = {(i, j) for i, j in product(group, real) if allowed(i, j)}
+                reuse = {pairs[t] for t in product(ph, repeat=2) if t in pairs}
+                add = new | reuse
+                assert len(reuse) == size(z) and len(add) == size(z)+len(new)
+                if mode == "square":
+                    assert len(add) == z*z + a*(rr-z) and ss*len(add) >= a*rr*rr
+                else:
+                    I = prefix(S(s), rr)
+                    target = sum(allowed(i, j) for i in group for j in I)
+                    assert len(add) >= target
+                    if x is not None:
+                        E = set(prefix(group, z))
+                        assert not E & real and len(E | real) == rr
+                        assert sum(allowed(i, j) for i in group for j in E | real) == len(add)
                 assert all(pred[s][i] == x for i in group)
                 assert not (group & sent[s]) and not (deliveries[s] & add)
                 if trace is not None:
@@ -381,8 +424,8 @@ def construction(g, b, q=None, depth=0, trace=None):
     for x in sorted(pred, key=lambda s: (-pop(s), s)):
         assert sent[x] == S(x)
         assert all(i in S(x) and j in S(x) for i, j in deliveries[x])
-        assert len(deliveries[x]) >= r(x)**2
-        palette = random.sample(sorted(deliveries[x]), r(x)**2)
+        assert len(deliveries[x]) >= size(r(x))
+        palette = random.sample(sorted(deliveries[x]), size(r(x)))
         if len(set(pred[x].values()) - {None}) >= 2:
             counts["distinct prime predecessors"] += 1
         kind, parts = tree(x)
@@ -402,14 +445,36 @@ def construction(g, b, q=None, depth=0, trace=None):
                 if rows[j] & d and rows[j] & e:
                     assert not (g[next(bits(d))] & e)
         y = tuple(deficit(d, outside) for d in parts)
-        assert maxima(J, y)[0] <= r(x)
-        sub = construction(J, y, depth=depth+1)
+        assert maxima(J, y)[0] == r(x)
+        sub = construction(J, y, depth=depth+1, mode=mode)
         colors = sorted(set().union(*sub))
         assert len(colors) <= len(palette)
         rename = dict(zip(colors, palette))
         for d, val, used in zip(parts, y, sub):
             distribute(d, x, {rename[c] for c in used}, val)
     return check(answer)
+
+
+def ordered(g, b, q, ranks=None, traces=None):
+    """Run the two inductions independently and check the combined certificate."""
+    W = sum(b[v] for v in bits(q))
+    if ranks is None:
+        ranks = random.sample(range(W), W)
+    if traces is None:
+        traces = {}, {}
+    left, right = (construction(g, b, q, trace=trace, mode=mode, ranks=ranks)
+                   for trace, mode in zip(traces, ("upper", "lower")))
+    owner = [v for v in bits(q) for _ in range(b[v])]
+    together = [x | y for x, y in zip(left, right)]
+    for v, pairs in enumerate(together):
+        assert len(pairs) == b[v]**2
+        assert sum(ranks[i] <= ranks[j] for i, j in pairs) == b[v]*(b[v]+1)//2
+        for i, j in pairs:
+            assert g[v] & ((1 << owner[i]) | (1 << owner[j])) == 0
+        for w in bits(g[v]):
+            assert pairs.isdisjoint(together[w])
+    counts["ordered combined"] += 1
+    return together
 
 
 def arithmetic():
@@ -430,21 +495,25 @@ def arithmetic():
 
 def small():
     construction((), ())
+    ordered((), (), 0)
     target = 0
     for n, layer in census(8):
         for g in layer:
             uniform = (1,)*n
             for q in maxima(g, uniform)[1]:
                 construction(g, uniform, q)
+                ordered(g, uniform, q)
                 target += 1
             if n <= 5:
                 for b in product((1, 2), repeat=n):
                     for q in maxima(g, b)[1]:
                         construction(g, b, q)
+                        ordered(g, b, q)
             elif n <= 7:
                 for b in (tuple(1+(v+pop(g[v])) % 3 for v in range(n)),
                           tuple(random.randrange(4) for v in range(n))):
                     construction(g, b)
+                    ordered(g, b, random.choice(maxima(g, b)[1]))
         print("order", n, "types", len(layer), "cumulative unit (G,Q)", target, flush=True)
     assert target == 17221
     print("census", dict(counts), flush=True)
@@ -488,6 +557,7 @@ def stress():
                 b = (a, 1, 1, 1, 1)*arms + inside
                 for _ in range(4):
                     construction(g, b, q)
+                    ordered(g, b, q)
 
     # Interleaved prime steps, joins and unions, with two weight distributions.
     g = graph(5, cycle(5))
@@ -509,6 +579,8 @@ def stress():
         w, _ = maxima(g, b)
         # Put an isolated maximum-weight vertex above the entire graph.
         construction(g+(0,), b+(w,), 1 << len(g))
+        ordered(g, b, random.choice(maxima(g, b)[1]))
+        ordered(g+(0,), b+(w,), 1 << len(g))
     for key in ("mixed deliveries", "distinct prime predecessors", "positive square loss",
                 "pooled prime stops", "zero deletions"):
         assert counts[key] > 0
@@ -556,6 +628,7 @@ def join_examples():
         assert z & ~g[1] == mask(left) | mask(right)
         before = counts["joins with a missed child"]
         construction(g, b, mask(range(3)))
+        ordered(g, b, mask(range(3)))
         assert counts["joins with a missed child"] > before
     print("three-child joins with one missed child: both examples passed")
 
@@ -583,7 +656,14 @@ def two_predecessors():
         assert len(delivered) == 10
         received.update(delivered)
     assert len(received) == 20 and len(p[10]) == 16 and p[10] <= received
-    print("eleven vertices: two deliveries of ten, sixteen retained")
+    traces = {}, {}
+    ordered(g, b, mask((0, 5)), list(range(6)), traces)
+    for h, expected in zip(traces, ([10, 1], [0, 9])):
+        assert [len(h[v, v | mask(range(j+1, j+5)), None]) for j in (0, 5)] == expected
+    for a in combinations(range(6), 3):
+        # Interleave the two triples in all possible ways.
+        ordered(g, b, mask((0, 5)), list(a)+sorted(set(range(6))-set(a)))
+    print("eleven vertices: square 10+10, upper 10+1, lower 0+9, all interleavings")
 
 
 def prescribed_lists():
@@ -597,6 +677,28 @@ def prescribed_lists():
     g = graph(6, product(range(3), range(3, 6)))
     assert construction(g, (1,)*6, mask((0, 3))) == [{(0, 0)}]*3 + [{(1, 1)}]*3
     print("arbitrary lists and clique-derived lists distinguished")
+
+
+def sharp_lists():
+    """Section 7. Force an off-diagonal pair for every two clique labels."""
+    for k in range(2, 6):
+        pairs = list(combinations(range(k), 2))
+        edges = pairs.copy()
+        plain = list(range(k))
+        for i, j in pairs:
+            base = len(plain)
+            edges.extend((base+x, base+y) for x, y in cycle(5))
+            edges.extend(product(range(base, base+5), set(range(k))-{i, j}))
+            plain.extend([i, j, i, j, k])
+        g = graph(len(plain), edges)
+        assert p5_free(g) and maxima(g, (1,)*len(g))[0] == k
+        assert all(plain[x] != plain[y] for x, y in edges)
+        colors = ordered(g, (1,)*len(g), mask(range(k)), list(range(k)))
+        assert set().union(*colors) == set(pairs) | {(i, i) for i in range(k)}
+        for h, (i, j) in enumerate(pairs):
+            start = k + 5*h
+            assert set().union(*colors[start:start+5]) == {(i, i), (j, j), (i, j)}
+    print("sharp prescribed lists for clique orders two through five passed")
 
 
 def rounding():
@@ -638,6 +740,164 @@ def rounding():
     print("integer rounding and the optimal charge for the fixed rule passed")
 
 
+def ordered_budget():
+    """Test arbitrary predecessor groups, outside labels and initial rows."""
+    checked = 0
+    for s in range(1, 10):
+        S = range(s)
+        for mask_a in range(1, 1 << s):
+            A = list(bits(mask_a))
+            for mode in ("upper", "lower"):
+                prefix = sorted(S, reverse=mode == "lower")
+                target = [sum(permitted(i, j, mode, S) for i in A for j in prefix[:r])
+                          for r in range(s+1)]
+                if len(A) == 1:
+                    for t in range(1 << s):
+                        assert sum(permitted(A[0], j, mode, S) for j in bits(t)) >= target[pop(t)]
+                other = ((1 << s)-1) ^ mask_a
+                t = other
+                while True:
+                    n = sum(permitted(i, j, mode, S) for i in A for j in bits(t))
+                    for x in range(len(A)+1):
+                        assert volume(x, mode)+n >= target[pop(t)+x]
+                        checked += 1
+                    if not t:
+                        break
+                    t = (t-1) & other
+    print("ordered predecessor budgets", checked)
+
+
+def triangular_rounding():
+    """Section 7. Check the finite tables and all jumps using rationals."""
+    from fractions import Fraction as F
+    from math import isqrt
+
+    rules = {
+        "A": (F(16, 7),),
+        "B": (F(13, 7), F(1, 2)),
+        "C": (F(5, 4), F(2, 3), F(4, 11)),
+        "D": (F(1), F(16, 23), F(25, 47)),
+        "E": (F(1), F(3, 5), F(1, 3), F(4, 23), F(1, 14), F(1, 22)),
+    }
+    transitions = [(28, 7, 29), (37, 11, 47), (88, 18, 89),
+                   (130, 22, 148), (266, 33, 281)]
+
+    def tri(k):
+        return k*(k+1)//2
+
+    def root(z):
+        return isqrt(z.numerator//z.denominator)
+
+    def cost(c, z):
+        return sum(tri(root(a*z)) for a in c)
+
+    for c, (limit, steps, final) in zip(rules.values(), transitions):
+        s = sum(c)
+        q = len(c)*s/(s-2)**2
+        assert s > 2 and limit-1 < q <= limit
+        t = 1
+        for _ in range(steps):
+            assert t < limit and cost(c, t) >= t
+            t = cost(c, t)+1
+        assert t == final >= limit
+        weights = [(a.numerator, a.denominator) for a in c]
+        assert all(sum(tri(isqrt(p*t//q)) for p, q in weights) >= t
+                   for t in range(100001))
+    s = sum(rules["D"])
+    assert s == F(2408, 1081) < F(57, 25) and 3*s < 2500*(F(57, 25)-s)**2
+    blocks = [
+        ("BCABDCDEDBCDDADBECEE", F(48), F(26, 23)),
+        ("CABEECDEDADEEDEAEDDC", F(150), F(57, 50)),
+        ("ADCEDCADAEEDCDDDADEE", F(980, 3), F(57, 50)),
+        ("CEDDCDDEDADECEDCDDCD", F(15228, 25), F(277, 243)),
+        ("DEDDDEDCDDEEDDDECEDD", F(27072, 25), F(223, 196)),
+        ("ADDEEAEDEDEDDEDEDDAE", F(1694), F(7564, 6647)),
+        ("DCDDDDDEDDDDDEDDCDDE", F(2500), F(2617, 2300))
+    ]
+    u = F(4)
+    for letters, end, maximum in blocks:
+        assert len(letters) == 20
+        ratios = []
+        for letter in letters:
+            c = rules[letter]
+            ratios.append(cost(c, u)/u)
+            v = min((root(a*u)+1)**2/a for a in c)
+            assert v > u
+            u = v
+        assert u == end and max(ratios) == maximum <= F(57, 50)
+
+    # Check the whole lower envelope independently of the sequence of letters.
+    breaks = {F(4)}
+    for c in rules.values():
+        for a in c:
+            for k in range(1, root(2500*a)+1):
+                if 4 <= k*k/a < 2500:
+                    breaks.add(k*k/a)
+
+    def independent_cost(c, z):
+        # Integer binary search for the greatest k with k^2*q <= p.
+        value = 0
+        for a in c:
+            p = a.numerator*z.numerator
+            q = a.denominator*z.denominator
+            lo, hi = 0, 1
+            while hi*hi*q <= p:
+                lo, hi = hi, 2*hi
+            while hi-lo > 1:
+                k = (lo+hi)//2
+                if k*k*q <= p:
+                    lo = k
+                else:
+                    hi = k
+            value += lo*(lo+1)//2
+        return value
+
+    assert len(breaks) == 503
+    assert max(min(independent_cost(c, z) for c in rules.values())/z
+               for z in breaks) == F(57, 50)
+    assert [cost(c, 100) for c in rules.values()] == [120, 119, 123, 119, 114]
+    print("triangular rounding: 91 demand tests, 140 intervals, 503 endpoints passed")
+
+
+def limiting_constants():
+    """Check the complete next-breakpoint searches in the last part of Section 7."""
+    from fractions import Fraction as F
+    from math import isqrt
+
+    tests = [[1], [2], [3, 4], [5, 6], [6, 7, 8, 10, 13],
+             [11, 11, 14, 15, 15, 16, 21, 23],
+             [13, 15, 21, 21, 21, 22, 22, 23, 23, 23, 35, 46, 47],
+             [20, 22, 22, 22, 23, 23, 23, 35, 45, 48], [23, 24, 24, 24, 43]]
+    rate = sum((F(1), F(3, 5), F(1, 3), F(4, 23), F(1, 14), F(1, 22)))
+    assert rate == F(59084, 26565)
+    for mode, h, target, levels, count in [
+        ("upper", 48, rate, tests, 47),
+        ("square", 7, F(40, 21), [[1], [2], [3], [6, 7]], 5)
+    ]:
+        layer = {()}
+        seen = layer.copy()
+        for expected in levels:
+            children, failures = set(), []
+            for c in layer:
+                for t in range(1, h+1):
+                    if sum(volume(isqrt(a.numerator*t//a.denominator), mode)
+                           for a in c) < t:
+                        break
+                else:
+                    raise AssertionError(("unexpected feasible sequence", c))
+                failures.append(t)
+                for j, a in enumerate(c+(F(0),)):
+                    k = isqrt(a.numerator*t//a.denominator)
+                    nxt = c[:j]+(F((k+1)**2, t),)+c[j+1:]
+                    if sum(nxt) < target:
+                        children.add(tuple(sorted(nxt, reverse=True)))
+            assert sorted(failures) == expected
+            layer = children-seen
+            seen.update(layer)
+        assert not layer and len(seen) == count
+    print("optimal limiting charges: 47 triangular and five square states passed")
+
+
 if __name__ == "__main__":
     arithmetic()
     small()
@@ -647,5 +907,10 @@ if __name__ == "__main__":
     two_predecessors()
     sharpness()
     prescribed_lists()
+    sharp_lists()
     rounding()
+    ordered_budget()
+    triangular_rounding()
+    limiting_constants()
+    print("ordered certificates", counts["ordered combined"])
     print("PASS")
