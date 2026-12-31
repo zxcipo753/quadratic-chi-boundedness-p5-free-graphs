@@ -3,9 +3,9 @@
 Qian Peng and Peiwei Wu · December 28, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript source](main.tex) · [Verification program](verify.py) · [Repository](https://github.com/zxcipo753/quadratic-chi-boundedness-p5-free-graphs)
+[Manuscript](main.pdf) · [Manuscript source](main.tex) · [Verification program](verify.py) · [Repository](https://github.com/zxcipo753/quadratic-chi-boundedness-p5-free-graphs)
 
-The [published manuscript](https://doi.org/10.5281/zenodo.25704293), *Coloring P₅-free graphs with at most ω² colors*, establishes the square bound. The present text adds the ordered refinement, a sharp example for its prescribed lists and a stronger bound for arbitrary demands.
+The first release on December 28, 2026 ([archived at Zenodo](https://doi.org/10.5281/zenodo.25704293), under [concept DOI](https://doi.org/10.5281/zenodo.25694270)) established the square bound *Coloring P₅-free graphs with at most ω² colors*. The ordered refinement added on December 30, 2026 gives the triangular bound, a sharp example for its prescribed lists, and a stronger bound for arbitrary integer demands.
 
 ## The result
 
@@ -22,12 +22,12 @@ The [fractional coloring argument of Wu and Peng](https://doi.org/10.5281/zenodo
 
 ## Reproduction
 
-Run from the package directory. Check the distributed files before rebuilding, since PDF metadata can vary between builds.
+Run from the package directory. Check the distributed files before rebuilding. The PDF was compiled with Tectonic in deterministic mode using a populated package cache.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-OMP_NUM_THREADS=1 python3 -B -W error verify.py
-tectonic main.tex
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB -W error verify.py
+SOURCE_DATE_EPOCH=0 tectonic --only-cached -Z deterministic-mode main.tex
 ```
 
 The verifier uses Python 3.8 or later and its standard library. Assertions must be enabled. A successful run prints `PASS`. The TeX source contains its bibliography and diagram. Tectonic may need to retrieve standard packages on its first run.
@@ -46,8 +46,20 @@ The graph tests are finite regression checks. The numbered results have mathemat
 
 ## Lean 4 formalization
 
-[The archive](PFive-Lean4-verified.tar.gz) proves eleven of the twelve numbered statements. It includes the prescribed squares of Theorem 1.1, Corollary 1.2, every numbered lemma and Proposition A.1 for all real exponents below two. The proofs depend only on propositional extensionality, choice and quotient soundness.
+The companion archive `PFive-lean4-v112.tar.gz` covers all twelve numbered results. In Theorem 1.3 both orientation counts hold for the same multicoloring, for any linear order. The proofs also give equality after Lemma 4.1, the two predecessor calculations in Section 6 and the mathematical deductions in Section 7. These include sharpness for the prescribed lists, the general list criterion, the $57/50$ bound and the limits $29542/26565$ and $40/21$ for the two rounding methods.
 
-Theorem 1.3 and hence the headline triangular bound have a paper proof only. The converse inequality after Lemma 4.1, the examples, Section 7 and the Python computations are also outside the formalization.
+The 95 exported theorems use only propositional extensionality, classical choice and quotient soundness. Lean proves the required finite estimates and searches independently of `verify.py`. The historical results in the introduction provide context. Perfect divisibility for the whole class remains open.
 
-Extract the archive alongside `main.tex`. In `LEAN_BUNDLE`, check `shasum -a 256 -c SHA256SUMS` and `shasum -a 256 -c manuscript.sha256`. See `SCOPE.md` for the correspondence with the manuscript and `README.md` for replay instructions. The Lean sources, proof export and verification logs are those of the published distribution. The scope notes and source digests identify the present text separately.
+Extract the archive next to this file. From the manuscript directory run the following checks with Python 3.9 or later.
+
+```sh
+tar -xzf PFive-lean4-v112.tar.gz
+(cd PFive && shasum -a 256 -c SHA256SUMS)
+python3 -IB -W error PFive/check_scope.py --source .
+```
+
+See `PFive/SCOPE.md` for the exact hypotheses and `PFive/README.md` for the distinction between the offline checks and proof replay.
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
